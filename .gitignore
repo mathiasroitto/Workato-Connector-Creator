@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Generated connector output (default working dir)
+/out/
+*.connector.rb.bak
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Ruby (Workato Connector SDK projects)
+*.gem
+.bundle/
+vendor/bundle/

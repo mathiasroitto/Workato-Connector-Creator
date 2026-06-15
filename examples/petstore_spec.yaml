@@ -1,0 +1,83 @@
+title: Petstore
+identifier: petstore
+base_uri: https://petstore.example.com/v1
+description: A tiny sample API used to demonstrate OpenAPI import.
+auth:
+  type: bearer
+actions:
+- name: list_pets
+  title: List all pets
+  method: get
+  path: /pets
+  input:
+  - name: limit
+    type: integer
+    optional: true
+    location: query
+  output:
+  - name: id
+    type: integer
+  - name: name
+    type: string
+  - name: tag
+    type: string
+  - name: created_at
+    type: date_time
+- name: create_pet
+  title: Create a pet
+  method: post
+  path: /pets
+  input:
+  - name: id
+    type: integer
+    optional: false
+    location: body
+  - name: name
+    type: string
+    optional: false
+    location: body
+  - name: tag
+    type: string
+    optional: true
+    location: body
+  - name: created_at
+    type: date_time
+    optional: true
+    location: body
+  output:
+  - name: id
+    type: integer
+  - name: name
+    type: string
+  - name: tag
+    type: string
+  - name: created_at
+    type: date_time
+- name: get_pet_by_id
+  title: Info for a specific pet
+  method: get
+  path: /pets/{petId}
+  input:
+  - name: pet_id
+    type: string
+    optional: false
+    location: path
+  output:
+  - name: id
+    type: integer
+  - name: name
+    type: string
+  - name: tag
+    type: string
+  - name: created_at
+    type: date_time
+- name: delete_pet
+  title: Delete a pet
+  method: delete
+  path: /pets/{petId}
+  input:
+  - name: pet_id
+    type: string
+    optional: false
+    location: path
+  output: []
