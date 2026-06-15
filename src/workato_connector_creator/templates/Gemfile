@@ -1,0 +1,13 @@
+# Gemfile for developing and testing this Workato custom connector
+# with the Workato Connector SDK.
+#
+#   gem install bundler
+#   bundle install
+#   bundle exec workato exec test
+#
+# Docs: https://docs.workato.com/developing-connectors/sdk/cli.html
+
+source "https://rubygems.org"
+
+gem "workato-connector-sdk"
+gem "rspec"

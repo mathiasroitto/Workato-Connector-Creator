@@ -1,0 +1,59 @@
+# Workato Connector Creator - connector spec
+#
+# Edit this file, then run:
+#   workato-connector-creator generate connector_spec.yaml -o connector.rb
+#
+# See the README for the full reference of supported keys.
+
+title: My API Connector
+identifier: my_api
+description: A custom connector for My API.
+base_uri: https://api.example.com
+
+# Supported auth types: none | basic | api_key | bearer | oauth2 | custom
+auth:
+  type: api_key
+  header_name: Authorization
+  prefix: "Bearer "
+
+actions:
+  - name: get_item
+    title: Get item
+    description: Fetch a single item by its ID.
+    method: get
+    path: /items/{id}
+    input:
+      - name: id
+        type: string
+        optional: false
+        location: path
+    output:
+      - name: id
+        type: string
+      - name: name
+        type: string
+      - name: created_at
+        type: date_time
+
+  - name: list_items
+    title: List items
+    method: get
+    path: /items
+    input:
+      - name: limit
+        type: integer
+        location: query
+      - name: cursor
+        type: string
+        location: query
+
+  - name: create_item
+    title: Create item
+    method: post
+    path: /items
+    input:
+      - name: name
+        type: string
+        optional: false
+      - name: description
+        type: string

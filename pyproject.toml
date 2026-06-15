@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workato-connector-creator"
+version = "0.1.0"
+description = "Automate the creation of Workato custom connectors from a simple spec or an OpenAPI document."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Mathias Roitto" }]
+keywords = ["workato", "connector", "sdk", "openapi", "codegen", "integration"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "click>=8.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mathiasroitto/Workato-Connector-Creator"
+Repository = "https://github.com/mathiasroitto/Workato-Connector-Creator"
+
+[project.scripts]
+workato-connector-creator = "workato_connector_creator.cli:main"
+wcc = "workato_connector_creator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+workato_connector_creator = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
